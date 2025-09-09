@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="sleek-alt-layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Photo Enhancer - Sleek Edition</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="src/css/base.css">
+    <link rel="stylesheet" href="src/css/sleek-alt.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="sleek-alt-layout">
+    <div class="sleek-container">
+        <!-- Header -->
+        <header class="sleek-header sleek-fade-in">
+            <h1 class="sleek-title">ai_enhancer<span class="sleek-cursor"></span></h1>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Upload Section -->
+            <section class="sleek-card sleek-fade-in">
+                <div id="sleek-upload-zone" class="sleek-upload drop-zone" tabindex="0" role="button" aria-label="Click or drag to upload image">
+                    <div class="sleek-upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="sleek-upload-text">UPLOAD_IMAGE</div>
+                    <div class="sleek-upload-subtext">drag & drop or click to select</div>
+                    <div class="sleek-terminal" style="margin-top: 1rem; display: none;" id="sleek-file-info">
+                        <span>file_selected: <span id="sleek-filename"></span></span>
+                    </div>
+                </div>
+                
+                <input type="file" id="sleek-file-input" accept="image/*" style="display: none;" aria-label="Select image file">
+            </section>
+
+            <!-- Enhancement Settings -->
+            <section class="sleek-card sleek-fade-in" style="animation-delay: 0.2s;">
+                <div class="sleek-settings">
+                    <h2 class="sleek-settings-title">enhancement_params</h2>
+                    
+                    <div class="sleek-form-group">
+                        <label class="sleek-label" for="sleek-quality">quality_level</label>
+                        <select id="sleek-quality" class="sleek-select">
+                            <option value="standard">standard</option>
+                            <option value="high" selected>high</option>
+                            <option value="ultra">ultra</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sleek-form-group">
+                        <label class="sleek-label" for="sleek-denoise">noise_reduction</label>
+                        <input type="checkbox" id="sleek-denoise" class="sleek-checkbox" checked>
+                    </div>
+                    
+                    <div class="sleek-form-group">
+                        <label class="sleek-label" for="sleek-sharpen">edge_enhancement</label>
+                        <input type="checkbox" id="sleek-sharpen" class="sleek-checkbox" checked>
+                    </div>
+                    
+                    <div class="sleek-form-group">
+                        <label class="sleek-label" for="sleek-color">color_correction</label>
+                        <input type="checkbox" id="sleek-color" class="sleek-checkbox">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Display Grid -->
+            <section class="sleek-grid sleek-fade-in" style="animation-delay: 0.4s;" id="sleek-image-section" style="display: none;">
+                <!-- Original Image -->
+                <div class="sleek-card">
+                    <h3 class="sleek-settings-title" style="margin-bottom: 1rem;">input_stream</h3>
+                    <div class="sleek-image-container" id="sleek-original-container">
+                        <div class="sleek-terminal">
+                            <span>status: awaiting_input</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Image -->
+                <div class="sleek-card">
+                    <h3 class="sleek-settings-title" style="margin-bottom: 1rem;">output_stream</h3>
+                    <div class="sleek-image-container" id="sleek-enhanced-container">
+                        <div class="sleek-terminal">
+                            <span>status: processing_queue</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="sleek-card sleek-fade-in" style="animation-delay: 0.6s; display: none;" id="sleek-progress-section">
+                <div class="sleek-progress" id="sleek-progress-track">
+                    <div class="sleek-progress-bar" id="sleek-progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="sleek-progress-text" id="sleek-progress-text">initializing_ai_engine...</div>
+                
+                <div class="sleek-spinner" id="sleek-spinner" style="display: none;"></div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="sleek-stats sleek-fade-in" style="animation-delay: 0.8s; display: none;" id="sleek-stats-section">
+                <div class="sleek-stat sleek-glow-pulse">
+                    <div class="sleek-stat-value" id="sleek-stat-processed">0</div>
+                    <div class="sleek-stat-label">files_processed</div>
+                </div>
+                <div class="sleek-stat">
+                    <div class="sleek-stat-value" id="sleek-stat-quality">--</div>
+                    <div class="sleek-stat-label">quality_gain</div>
+                </div>
+                <div class="sleek-stat">
+                    <div class="sleek-stat-value" id="sleek-stat-time">--</div>
+                    <div class="sleek-stat-label">process_time</div>
+                </div>
+                <div class="sleek-stat">
+                    <div class="sleek-stat-value" id="sleek-stat-size">--</div>
+                    <div class="sleek-stat-label">output_size</div>
+                </div>
+            </section>
+
+            <!-- Message Display -->
+            <div id="sleek-message-container" style="display: none;"></div>
+
+            <!-- Action Buttons -->
+            <section class="sleek-actions sleek-fade-in" style="animation-delay: 1s;">
+                <button id="sleek-enhance-btn" class="sleek-btn sleek-btn-primary" disabled>
+                    <i class="fas fa-magic" style="margin-right: 0.5rem;"></i>
+                    execute_enhancement
+                </button>
+                <button id="sleek-download-btn" class="sleek-btn" style="display: none;">
+                    <i class="fas fa-download" style="margin-right: 0.5rem;"></i>
+                    download_result
+                </button>
+                <button id="sleek-reset-btn" class="sleek-btn">
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i>
+                    reset_session
+                </button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="sleek-terminal" style="margin-top: 3rem; text-align: center; opacity: 0.6;">
+            <span>system_status: operational | ai_engine: v2.1.0 | build: 2024.01</span>
+        </footer>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="sleek-loading-screen" style="position: fixed; inset: 0; background: #0a0a0a; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div class="sleek-spinner" style="margin-bottom: 1rem;"></div>
+        <div class="sleek-terminal">
+            <span>loading_ai_systems<span class="sleek-cursor"></span></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { PhotoEnhancerApp } from './src/ts/app/main.js';
+        
+        // Initialize the sleek version with custom selectors
+        const sleekApp = new PhotoEnhancerApp({
+            fileInput: '#sleek-file-input',
+            uploadZone: '#sleek-upload-zone',
+            enhanceBtn: '#sleek-enhance-btn',
+            downloadBtn: '#sleek-download-btn',
+            resetBtn: '#sleek-reset-btn',
+            originalContainer: '#sleek-original-container',
+            enhancedContainer: '#sleek-enhanced-container',
+            progressContainer: '#sleek-progress-section',
+            progressBar: '#sleek-progress-bar',
+            progressText: '#sleek-progress-text',
+            messageContainer: '#sleek-message-container',
+            
+            // Custom sleek UI methods
+            showMessage: (message, type = 'info') => {
+                const container = document.getElementById('sleek-message-container');
+                container.innerHTML = `<div class="sleek-message ${type}">${message}</div>`;
+                container.style.display = 'block';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                }, 5000);
+            },
+            
+            updateStats: (stats) => {
+                if (stats.processed !== undefined) {
+                    document.getElementById('sleek-stat-processed').textContent = stats.processed;
+                }
+                if (stats.quality !== undefined) {
+                    document.getElementById('sleek-stat-quality').textContent = stats.quality + '%';
+                }
+                if (stats.time !== undefined) {
+                    document.getElementById('sleek-stat-time').textContent = stats.time + 's';
+                }
+                if (stats.size !== undefined) {
+                    document.getElementById('sleek-stat-size').textContent = stats.size;
+                }
+                document.getElementById('sleek-stats-section').style.display = 'block';
+            }
+        });
+        
+        // Hide loading screen after initialization
+        setTimeout(() => {
+            document.getElementById('sleek-loading-screen').style.display = 'none';
+        }, 2000);
+        
+        // File input handling for sleek UI
+        document.getElementById('sleek-file-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('sleek-filename').textContent = file.name;
+                document.getElementById('sleek-file-info').style.display = 'block';
+                document.getElementById('sleek-enhance-btn').disabled = false;
+                document.getElementById('sleek-image-section').style.display = 'block';
+                
+                // Update upload zone
+                const uploadZone = document.getElementById('sleek-upload-zone');
+                uploadZone.innerHTML = `
+                    <div class="sleek-upload-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="sleek-upload-text">FILE_LOADED</div>
+                    <div class="sleek-upload-subtext">${file.name}</div>
+                `;
+                uploadZone.classList.add('sleek-success');
+            }
+        });
+        
+        // Terminal-like progress updates
+        const terminalMessages = [
+            'initializing_neural_network...',
+            'loading_enhancement_models...',
+            'analyzing_image_structure...',
+            'applying_ai_algorithms...',
+            'optimizing_pixel_data...',
+            'finalizing_enhancement...',
+            'process_complete'
+        ];
+        
+        let messageIndex = 0;
+        setInterval(() => {
+            const progressText = document.getElementById('sleek-progress-text');
+            if (progressText && document.getElementById('sleek-progress-section').style.display !== 'none') {
+                progressText.textContent = terminalMessages[messageIndex % terminalMessages.length] + '...';
+                messageIndex++;
+            }
+        }, 1500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "pastperfect",
+  "version": "1.0.0",
+  "description": "Professional photo enhancement and restoration tool with progressive loading and offline capabilities",
+  "type": "module",
+  "main": "./dist/app/main.js",
+  "scripts": {
+    "build": "tsc && vite build",
+    "build:ts": "tsc",
+    "build:prod": "tsc && vite build --mode production",
+    "dev": "vite",
+    "serve": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/ts/**/*.ts",
+    "lint:fix": "eslint src/ts/**/*.ts --fix",
+    "clean": "rimraf dist",
+    "start": "npm run build && npm run serve",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.15.0",
+    "@tensorflow/tfjs-backend-webgl": "^4.15.0",
+    "@tensorflow/tfjs-backend-cpu": "^4.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0",
+    "eslint": "^8.56.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vite-plugin-pwa": "^0.17.4"
+  },
+  "keywords": [
+    "photo-enhancement",
+    "photo-restoration",
+    "image-processing",
+    "progressive-web-app",
+    "typescript",
+    "pastperfect",
+    "offline-first"
+  ],
+  "author": "PastPerfect Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/pastperfect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/pastperfect/issues"
+  },
+  "homepage": "https://your-username.github.io/pastperfect",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

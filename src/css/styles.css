@@ -1,0 +1,161 @@
+/* PastPerfect - Main Stylesheet */
+@import url('./base.css');
+@import url('./components.css');
+@import url('./mobile.css');
+
+/* Additional app-specific styles */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.app-main {
+  flex: 1;
+  container: var(--container);
+  padding-bottom: var(--spacing-xl);
+}
+
+.app-footer {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+}
+
+/* Layout improvements */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.upload-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.image-display-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.action-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 1024px) {
+  .upload-section {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .image-display-section {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .action-section {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .action-section .btn {
+    width: 100%;
+  }
+}
+
+/* Enhanced focus states for better accessibility */
+.btn:focus-visible,
+.form-select:focus-visible,
+.form-checkbox:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* Print styles */
+@media print {
+  .no-print,
+  .btn,
+  .zoom-controls,
+  .enhancement-controls,
+  .action-section {
+    display: none !important;
+  }
+  
+  .image-container {
+    border: 1px solid #000;
+    page-break-inside: avoid;
+  }
+  
+  .image-display-section {
+    display: block;
+  }
+  
+  .image-section {
+    page-break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-effect,
+  .glass-card {
+    background: rgba(255, 255, 255, 0.98);
+    border: 2px solid #000;
+  }
+  
+  .btn-primary {
+    background: #000;
+    color: #fff;
+    border: 2px solid #000;
+  }
+  
+  .btn-outline {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+  }
+  
+  .message-box {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .bounce-in,
+  .slide-up {
+    animation: none;
+  }
+  
+  .btn:hover,
+  .feature-card:hover,
+  .image-container:hover {
+    transform: none;
+  }
+  
+  .loading-spinner {
+    animation: none;
+    border-top-color: transparent;
+  }
+}
